@@ -45,6 +45,9 @@ h2 { font-size: 21px; line-height: 1.2; letter-spacing: -.03em; margin: 0; font-
 .file-note { color: #9aa198; font-size: 12px; margin: 21px 0 0; }
 .privacy { color: #8b948a; font-size: 12px; text-align: center; margin: 19px 0 0; }
 .privacy span { color: #7a9a7e; margin-right: 4px; }
+.feedback { color: #667566; font-size: 12px; line-height: 1.5; text-align: center; margin: 16px 0 0; }
+.feedback a { display: inline-flex; align-items: center; min-height: 36px; color: #3d5d46; font-size: 14px; font-weight: 650; }
+.feedback span { display: block; }
 .result-panel { background: #fff; border: 1px solid #e4e9e1; border-radius: 14px; padding: 22px; }
 .result-header, .result-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .result-header { margin-bottom: 18px; }

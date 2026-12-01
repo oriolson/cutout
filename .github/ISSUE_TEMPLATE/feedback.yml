@@ -1,0 +1,21 @@
+name: Feedback
+description: Share a bug or idea for Cutout.
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Feedback is public. Don't include private information or images you don't want to share.
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What would you like to share?
+      description: Tell us about a problem or an idea for Cutout.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else?
+      description: For a bug, steps to reproduce it and your browser can help.
+      placeholder: Optional

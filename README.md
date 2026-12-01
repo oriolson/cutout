@@ -25,3 +25,7 @@ Scroll over the preview to zoom toward the pointer, drag to move, or double-clic
 With the preview or its controls focused, use `+` / `-` to zoom and `0` to reset. Focus the preview and use the arrow keys to move; hold Shift to move farther. Switching between the original and the cutout keeps the same zoom.
 
 Copy cutout requires a browser that supports writing PNG images to the clipboard and may require clipboard permission. Paste the result into an app that accepts images. If copying is unavailable, download the PNG instead.
+
+## Feedback
+
+[Share a bug or idea](https://github.com/oriolson/cutout/issues/new?template=feedback.yml). GitHub sign-in is required and feedback is public. Images are not attached automatically.
