@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f6">
+  <title>Cutout — Background remover</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="./" aria-label="Cutout home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span>cutout</span>
+    </a>
+    <span class="header-note">A little tool for your images</span>
+  </header>
+
+  <main>
+    <section class="workspace" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="eyebrow">BACKGROUND REMOVER</p>
+        <h1 id="page-title">A little less<br>background.</h1>
+        <p class="intro-copy">Make your subject stand out. Remove the background from your image.</p>
+        <div class="illustration" aria-hidden="true">
+          <div class="illustration-half illustration-before">
+            <svg viewBox="0 0 240 190" fill="none">
+              <circle cx="181" cy="45" r="23" fill="#E4B267"/>
+              <path d="M0 139C42 102 73 113 115 131C154 148 190 96 240 117V190H0Z" fill="#B5C9AE"/>
+              <path d="M0 155C47 133 74 144 114 154C164 166 185 126 240 141V190H0Z" fill="#90AA8B"/>
+              <path d="M117 147C117 118 118 86 119 61M118 109C100 98 92 84 91 67M119 94C137 81 143 66 142 49" stroke="#435D47" stroke-width="4" stroke-linecap="round"/>
+              <path d="M115 105C94 104 83 92 82 75C99 75 112 83 115 105ZM122 92C141 87 151 74 150 57C133 60 124 72 122 92ZM116 77C103 67 101 52 110 39C123 49 125 64 116 77Z" fill="#628568"/>
+              <path d="M91 141H146L140 173H97Z" fill="#BD7359"/>
+              <path d="M88 138H149V146H88Z" fill="#D48A6B"/>
+            </svg>
+            <span class="illustration-label">Original</span>
+          </div>
+          <div class="illustration-half illustration-after">
+            <svg viewBox="0 0 240 190" fill="none">
+              <path d="M117 147C117 118 118 86 119 61M118 109C100 98 92 84 91 67M119 94C137 81 143 66 142 49" stroke="#435D47" stroke-width="4" stroke-linecap="round"/>
+              <path d="M115 105C94 104 83 92 82 75C99 75 112 83 115 105ZM122 92C141 87 151 74 150 57C133 60 124 72 122 92ZM116 77C103 67 101 52 110 39C123 49 125 64 116 77Z" fill="#628568"/>
+              <path d="M91 141H146L140 173H97Z" fill="#BD7359"/>
+              <path d="M88 138H149V146H88Z" fill="#D48A6B"/>
+            </svg>
+            <span class="illustration-label">Cutout</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool">
+        <div id="drop-zone" class="upload-panel">
+          <div class="upload-content">
+            <span class="upload-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h2>Start with an image</h2>
+            <p>Drop an image here, paste from your clipboard, or</p>
+            <button type="button" class="button button-primary" id="choose-button">Choose an image</button>
+            <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden>
+            <p class="file-note">PNG, JPG or WebP · Up to 25 MB</p>
+          </div>
+        </div>
+
+        <div id="result-panel" class="result-panel" hidden>
+          <div class="result-header">
+            <div>
+              <p class="eyebrow">YOUR IMAGE</p>
+              <h2 id="result-title">Background removed</h2>
+            </div>
+            <button id="new-button" class="text-button" type="button">Start over</button>
+          </div>
+          <div id="preview" class="preview checkerboard" tabindex="0" role="region" aria-label="Image preview" aria-describedby="preview-help">
+            <img id="preview-image" alt="Your image with its background removed">
+            <div id="loading" class="loading" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <strong>Removing background</strong>
+              <span id="loading-detail" role="status">This may take a moment.</span>
+            </div>
+          </div>
+          <div class="preview-tools">
+            <div class="view-switch" role="group" aria-label="Image preview">
+              <button type="button" id="show-result" class="switch-button active" aria-pressed="true">Cutout</button>
+              <button type="button" id="show-original" class="switch-button" aria-pressed="false">Original</button>
+            </div>
+            <div class="zoom-controls" role="group" aria-label="Preview zoom">
+              <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+              <button type="button" id="zoom-reset" aria-label="Reset zoom" title="Reset zoom"><output id="zoom-level" aria-live="polite">100%</output></button>
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+          <p id="preview-help" class="preview-hint">Scroll or double-click to zoom; drag to move. Keyboard: + / − to zoom, 0 to reset, arrow keys to move.</p>
+          <div class="result-actions">
+            <button type="button" id="copy" class="button button-secondary" disabled>Copy cutout</button>
+            <a id="download" class="button button-primary download" href="#" download>Download PNG</a>
+          </div>
+          <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+        </div>
+        <p id="message" class="message" role="alert" hidden></p>
+        <p class="privacy"><span aria-hidden="true">✳</span> <span id="privacy-note">Images stay on your device. First use downloads about 75 MB.</span></p>
+      </div>
+    </section>
+  </main>
+  <footer><span>Made for the subject.</span><span>Private by design.</span></footer>
+</body>
+</html>
